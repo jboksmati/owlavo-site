@@ -149,3 +149,6 @@ input[type=time]::-webkit-calendar-picker-indicator{margin-inline-start:2px;padd
 .pay-note{font-size:.9rem}
 .price-pay{text-align:center;margin-top:18px}
 .pay-box .btn.primary::before{display:none}
+.try-hint{margin:-10px 0 18px;color:#4b6358;font-size:.95rem}
+.try-row{text-align:center;margin:8px 0 28px}
+#features .note{margin-top:22px}

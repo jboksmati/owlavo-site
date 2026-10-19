@@ -9,15 +9,15 @@
     });
     document.querySelectorAll('[data-brand]').forEach(el=>el.textContent=brand);
     document.querySelectorAll('[data-logo]').forEach(el=>el.textContent=C.brandName);
-    document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waUrl();a.target='_blank';a.rel='noopener';});
+    document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waUrl(a.hasAttribute('data-wa-try'));a.target='_blank';a.rel='noopener';});
     document.getElementById('lang').textContent = lang==='ar' ? 'English' : 'العربية';
     document.title = d.hero_title + ' | ' + brand;
     try{localStorage.setItem('lang',lang)}catch(e){}
   }
   let lang = new URLSearchParams(location.search).get('lang') || (function(){try{return localStorage.getItem('lang')}catch(e){}})() || 'en';
-  function waUrl(){
+  function waUrl(tryIt){
     const n = C.whatsappNumber;
-    const msg = lang==='ar' ? C.whatsappMessageAr : C.whatsappMessageEn;
+    const msg = tryIt ? (lang==='ar' ? C.whatsappTryAr : C.whatsappTryEn) : (lang==='ar' ? C.whatsappMessageAr : C.whatsappMessageEn);
     return 'https://' + 'wa.me/' + n + '?text=' + encodeURIComponent(msg);
   }
   apply(lang);

@@ -6,6 +6,9 @@ window.SITE_CONFIG = {
   whatsappNumber: "13313139817",
   whatsappMessageEn: "Hi Owlavo, I'd like to start a free 2-week pilot of the WhatsApp front desk.",
   whatsappMessageAr: "مرحباً أولافو، أرغب في بدء تجربة مجانية لمدة أسبوعين لموظف الاستقبال على واتساب.",
+  // "Try it" buttons: same WhatsApp number, pre-filled so the agent opens its live demo (clinic or AC/home maintenance).
+  whatsappTryEn: "Hi, I'd like to try the demo",
+  whatsappTryAr: "هلا، ابي اجرب الديمو",
   email: "", // TODO(Joud): optional contact email
 
   // ---- Onboarding form (signup.html) ----
