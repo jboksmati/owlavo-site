@@ -104,7 +104,7 @@
       opening_hours: Object.fromEntries($$('.hrow',form).map(r=>[dayEn[r.dataset.day], $('[data-closed]',r).checked ? 'Closed' : $('[data-open]',r).value+'–'+$('[data-close]',r).value])),
       closed_days: v('closed_days'),
       faqs: Object.assign(
-        Object.fromEntries([['Location','faq_location'],['Parking','faq_parking'],['Insurance','faq_insurance'],['Payment methods','faq_payment'],['Cancellation policy','faq_cancellation']].map(([k,n])=>[k,v(n)]).filter(x=>x[1])),
+        Object.fromEntries([['Where you work','faq_location'],['Building access / parking','faq_parking'],['Home-visit / travel fee','faq_travel'],['Payment methods','faq_payment'],['Cancellation policy','faq_cancellation']].map(([k,n])=>[k,v(n)]).filter(x=>x[1])),
         Object.fromEntries(rows('faq').filter(f=>f.q||f.a).map(f=>[f.q||'(question)', f.a]))),
       booking_system: bs==='Other' ? 'Other: '+v('booking_system_other') : bs,
       handoff:{name:v('handoff_name'), whatsapp:v('handoff_whatsapp'), email:v('handoff_email'), availability:v('handoff_hours')},
@@ -120,7 +120,7 @@
     const L=[], dash = s=>s||'-';
     L.push('NEW OWLAVO ONBOARDING FORM','');
     L.push('== BUSINESS ==','Business name: '+d.business_name,'Type: '+d.business_type,'Contact: '+d.contact_name,'Email: '+d.email,'WhatsApp: '+d.whatsapp,'Website/Instagram: '+dash(d.website),'');
-    L.push('== BRANCHES / SERVICE AREAS ==');
+    L.push('== SERVICE AREAS ==');
     d.branches.forEach((b,i)=>L.push(`${i+1}. ${b.name}`+(b.address?` | ${b.address}`:'')+(b.notes?` | ${b.notes}`:'')));
     L.push('','== SERVICES ==');
     d.services.forEach((s,i)=>L.push(`${i+1}. ${s.name} | Price: ${s.price?s.price+' AED':'-'} | Duration: ${s.duration?s.duration+' min':'-'}`+(s.notes?` | ${s.notes}`:'')));
